@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Lineup</title>
+<meta name="robots" content="noindex">
+<script>try { var t = localStorage.getItem("scene.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+  /* Kept inside this file: GitHub Pages shows this page at any wrong
+     address, so a linked stylesheet might not be found from there. */
+  :root { --bg: #F3F1EC; --line: #DDD9D0; --ink: #16151B; --soft: #57545F; --orange: #B8401A; --accent: #FF6A3D;
+    --display: "Avenir Next Condensed", "Helvetica Neue Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color-scheme: light; }
+  :root[data-theme="dark"] { --bg: #0E0E12; --line: #2E2E38; --ink: #F4F1EC; --soft: #B4B1BF; --orange: #FF6A3D; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E0E12; --line: #2E2E38; --ink: #F4F1EC; --soft: #B4B1BF; --orange: #FF6A3D; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); }
+  header { border-bottom: 1px solid var(--line); padding: 14px 20px; }
+  .logo { font: 800 22px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+  .logo::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: 3px; vertical-align: 2px; }
+  main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  .big { font: 800 clamp(96px, 30vw, 180px)/0.85 var(--display); letter-spacing: -2px; color: var(--accent); margin: 0 0 18px; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--orange); margin: 0 0 10px; }
+  h1 { font: 700 clamp(32px, 8vw, 46px)/1.1 var(--display); margin: 0; }
+  p { color: var(--soft); max-width: 52ch; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin-top: 12px; background: var(--accent); color: #16151B; font-weight: 700; text-decoration: none; border: 1px solid var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<header><a class="logo home" href="./" aria-label="Lineup home">lineup</a></header>
+<main>
+  <p class="big" aria-hidden="true">404</p>
+  <p class="kicker">Page not found</p>
+  <h1>This page isn't on the lineup.</h1>
+  <p>The link might be old or have a typo. Everything happening in Charleston is back on the main page.</p>
+  <a class="btn home" href="./">Find something to do</a>
+</main>
+<script>
+  // On GitHub Pages the app lives at /repo-name/, and this page can show up
+  // at any deeper address, so point the links at the app's real home.
+  (function () {
+    var seg = location.pathname.split("/")[1];
+    var home = /\.github\.io$/.test(location.hostname) && seg && seg.indexOf(".") === -1 ? "/" + seg + "/" : "/";
+    var links = document.querySelectorAll("a.home");
+    for (var i = 0; i < links.length; i++) links[i].href = home;
+  })();
+</script>
+</body>
+</html>
