@@ -589,7 +589,7 @@
       }
     }
     h += "</section></div>";
-    h += '<footer class="fine">The neighborhoods are real parts of Charleston, but every event, venue, and price here is made up for the demo. Nothing is a live listing, and ticket availability isn’t known. Map pins mark the neighborhood, not a real address. Map data from OpenStreetMap contributors. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>';
+    h += '<footer class="fine">The neighborhoods are real parts of Charleston, but every event, venue, and price here is made up for the demo. Nothing is a live listing, and ticket availability isn’t known. Map pins mark the neighborhood, not a real address. Map data from OpenStreetMap contributors, map images by Esri. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>';
     return h;
   }
   function countText(n, over) {
@@ -683,8 +683,12 @@
       if (!document.body.contains(el)) return; // the page was redrawn while loading
       el.innerHTML = "";
       var map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+      // Street map images from Esri's World Street Map (free, no key). OpenStreetMap's
+      // own tile server showed "Access blocked" on some browsers and devices, and
+      // CARTO's free tiles now need a key.
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
+        attribution: 'Map &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a> and its data providers'
       }).addTo(map);
       var byVenue = {}, points = [];
       list.forEach(function (e) { (byVenue[e.venueInfo.id] = byVenue[e.venueInfo.id] || []).push(e); });
