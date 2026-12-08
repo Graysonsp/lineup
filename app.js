@@ -853,6 +853,7 @@
   function daySection(e) {
     var itin = plan.itineraries[0], sch = schedule(itin), mode = MODES[plan.transport] || MODES.drive;
     var h = '<section class="sec" aria-labelledby="dayHead"><h2 id="dayHead" style="margin-bottom:12px">Your day</h2><ol class="stops">';
+    if (sch.stops.length) h += '<li class="travel">Leave around ' + fmtTime(toMin(itin.start)) + "</li>";
     sch.stops.forEach(function (s, i) {
       var it = s.it, isMain = it.kind === "event" && it.ref === itin.main;
       if (s.travel.min > 0) h += '<li class="travel">~' + s.travel.min + " min " + (plan.transport === "drive" ? "drive" : "by " + mode.label.toLowerCase()) + "</li>";
@@ -868,7 +869,7 @@
     h += '</ol><details class="panel" id="addToDay"><summary>Add to your day</summary><div class="panel-body">' +
       '<p class="small muted" style="margin:0">Optional. Places and prices nearby are sample data.</p>' + mealSuggestions(itin, e) + nearbyEvents(itin, e) + addStopForm() + "</div></details>";
     h += '<details class="panel" id="dayMore"><summary>Start time and travel</summary><div class="panel-body">' +
-      '<div class="two"><div class="field"><label for="iStart">Start at</label><input type="time" id="iStart" data-change="itinStart" value="' + esc(itin.start) + '"></div>' +
+      '<div class="two"><div class="field"><label for="iStart">Leave at</label><input type="time" id="iStart" data-change="itinStart" value="' + esc(itin.start) + '"></div>' +
       '<div class="field"><label for="iMode">Getting around</label><select id="iMode" data-change="transport">' + Object.keys(MODES).map(function (k) { return opt(k, MODES[k].label, plan.transport === k); }).join("") + "</select></div></div>" +
       '<p class="small muted" style="margin:0">Travel times are estimates: ' + mode.note + ".</p></div></details>";
     return h + "</section>";
@@ -916,10 +917,11 @@
   function addStopForm() {
     var e = S.errors.stop || "";
     return '<details class="panel" id="addStop"><summary>Add your own stop</summary><form class="panel-body" data-form="stop" novalidate>' +
+      // "Something else" comes first and is picked, so typing a name just works.
       '<div class="field"><label for="nsWhat">What</label><select id="nsWhat" name="what">' +
-      '<optgroup label="Places to eat">' + S.meals.map(function (m) { return opt("meal:" + m.id, m.name + " (" + m.style + ")"); }).join("") + "</optgroup>" +
-      '<optgroup label="Other">' + opt("break", "Break") + opt("custom", "Something else") + "</optgroup></select></div>" +
-      '<div class="two"><div class="field"><label for="nsTitle">Name (for other stops)</label><input type="text" id="nsTitle" name="title" placeholder="Walk on the waterfront"></div>' +
+      '<optgroup label="Your own">' + opt("custom", "Something else (name it below)", true) + opt("break", "Break") + "</optgroup>" +
+      '<optgroup label="Places to eat">' + S.meals.map(function (m) { return opt("meal:" + m.id, m.name + " (" + m.style + ")"); }).join("") + "</optgroup></select></div>" +
+      '<div class="two"><div class="field"><label for="nsTitle">Name</label><input type="text" id="nsTitle" name="title" placeholder="Walk on the waterfront"></div>' +
       '<div class="field"><label for="nsDur">Minutes</label><input type="text" inputmode="numeric" id="nsDur" name="dur" placeholder="30"></div></div>' +
       (e ? '<p class="err" role="alert">' + esc(e) + "</p>" : "") +
       '<button class="btn btn-primary" type="submit">Add stop</button></form></details>';
