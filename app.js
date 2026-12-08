@@ -175,12 +175,11 @@
   function moodById(id) { return MOODS.filter(function (m) { return m.id === id; })[0]; }
 
   function reasons(e) {
-    var r = [], mood = S.F.mood && moodById(S.F.mood), p = adultPrice(e), d = distOf(e);
+    var r = [], mood = S.F.mood && moodById(S.F.mood), p = adultPrice(e);
     if (mood && mood.reason) r.push(mood.reason);
     if (S.F.cats.length) r.push(CATS[e.category].toLowerCase());
     if (p === 0) r.push("free entry");
     else if (p <= 2000) r.push("under $20");
-    if (d <= 3) r.push(d + " mi away");
     if (S.F.when !== "any") r.push({ tonight: "tonight", tomorrow: "tomorrow", weekend: "this weekend", custom: "in your dates" }[S.F.when]);
     if (S.F.age === "all") r.push("all ages");
     if (!mood && !S.F.cats.length && myLikes().indexOf(e.category) !== -1) r.unshift("you like " + CATS[e.category].toLowerCase());
@@ -589,7 +588,7 @@
       }
     }
     h += "</section></div>";
-    h += '<footer class="fine">The neighborhoods are real parts of Charleston, but every event, venue, and price here is made up for the demo. Nothing is a live listing, and ticket availability isn’t known. Map pins mark the neighborhood, not a real address. Map data from OpenStreetMap contributors, map images by Esri. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>';
+    h += '<footer class="fine">The neighborhoods are real parts of Charleston, but every event, venue, and price here is made up for the demo. Nothing is a live listing, and ticket availability isn’t known. Map pins mark the neighborhood, not a real address. Map images by Esri. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>';
     return h;
   }
   function countText(n, over) {
@@ -620,9 +619,9 @@
     var h = '<li class="card' + (e.local ? " local" : "") + (pricedOut ? " priced-out" : "") + '" data-price="' + p + '">';
     if (e.local) h += '<span class="tag-local">Local pick</span>';
     h += imageSlot(e.id, "c-" + e.category, e.title) + '<div class="card-body">';
-    h += '<p class="card-meta"><span>' + esc(CATS[e.category]) + " · " + dayLabel(e.dayOffset) + " " + fmtTime(toMin(e.start)) + '</span><span class="price">' + (p === 0 ? "Free" : money(p)) + "</span></p>";
+    h += '<p class="card-meta"><span>' + esc(CATS[e.category]) + " · " + dayLabel(e.dayOffset) + " " + fmtTime(toMin(e.start)).replace(" ", "\u00A0") + '</span><span class="price">' + (p === 0 ? "Free" : money(p)) + "</span></p>";
     h += "<h3>" + esc(e.title) + "</h3>";
-    h += '<p class="where">' + esc(e.venueInfo.name) + " · " + esc(D.area(e.venueInfo.area).name) + " · " + d + " mi</p>";
+    h += '<p class="where">' + esc(e.venueInfo.name) + " · " + esc(D.area(e.venueInfo.area).name) + " · " + d + "\u00A0mi</p>";
     if (r.length) h += '<p class="why">' + esc(r.join(" \u00B7 ")) + "</p>";
     var rep = Social.repliesFor(e.id), invited = Object.keys(rep);
     if (invited.length) h += '<p class="small invited">' + invited.map(function (pid) { return esc(firstName(Social.person(pid).name)) + " " + { going: "is going", declined: "can\u2019t go", waiting: "invited" }[rep[pid]]; }).join(" \u00B7 ") + "</p>";
