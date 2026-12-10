@@ -26,7 +26,7 @@ window.SCENE_SAMPLE = {
     "cat-arts": "images/cat-arts.jpg",
     "cat-food": "images/cat-food.jpg",
     "cat-outdoors": "images/cat-outdoors.jpg",
-    "cat-family": "images/cat-family.jpg",
+    "cat-family": "images/cat-family.jpg?v=2",
     // Event photos e1 to e24: free stock photos from Pexels (see images/CREDITS.txt).
     e1: "images/e1.jpg",
     e2: "images/e2.jpg",
@@ -34,7 +34,7 @@ window.SCENE_SAMPLE = {
     e4: "images/e4.jpg",
     e5: "images/e5.jpg",
     e6: "images/e6.jpg",
-    e7: "images/e7.jpg",
+    e7: "images/e7.jpg?v=2",
     e8: "images/e8.jpg",
     e9: "images/e9.jpg",
     e10: "images/e10.jpg",
