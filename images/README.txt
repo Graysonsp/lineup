@@ -38,7 +38,7 @@ EVENTS
   e4.jpg    Night Market at Tidewater Square
   e5.jpg    Live Oak Lantern Walk
   e6.jpg    Glasshouse Gallery First Look
-  e7.jpg    Family Pumpkin Carving Workshop
+  e7.jpg    Family Gingerbread House Workshop
   e8.jpg    The Velvet Static
   e9.jpg    A Midsummer Night's Dream
   e10.jpg   Creekside Costume Fun Run
