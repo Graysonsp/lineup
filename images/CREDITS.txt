@@ -27,3 +27,6 @@ e21  Farmers Market and Cider      https://www.pexels.com/photo/2253603/
 e22  Improv Jam                    https://www.pexels.com/photo/6896218/
 e23  Bluegrass on the Green        https://www.pexels.com/photo/12444472/
 e24  Lowcountry State Volleyball   https://www.pexels.com/photo/34544419/
+
+Home page "Family" tile (cat-family.jpg), also from Pexels, 800 x 800:
+     Decorating a Christmas tree   https://www.pexels.com/photo/5765732/
